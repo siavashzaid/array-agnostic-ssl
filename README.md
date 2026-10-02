@@ -1,6 +1,8 @@
 # Towards Microphone Array Geometry Agnostic Sound Source Characterization: A Message Passing Neural Network Approach
 
-This repository contains the code for the paper *"Towards Microphone Array Geometry Agnostic Sound Source Characterization: A Message Passing Neural Network Approach"* by Siavash Zaid, Adam Kujawski and Ennes Sarradj (Technische Universität Berlin), published in the *Proceedings of Forum Acusticum 2026* and presented at Forum Acusticum 2026 (Graz, Austria). It includes data generation, the proposed MPNN–Transformer model for sound source characterization / localization (ssl), the fixed-geometry baseline, training, hyperparameter tuning and evaluation scripts.
+A deep learning model for **microphone array agnostic sound source localization and characterization (SSL / SSC)**: a single trained model that works with arbitrary microphone array geometries and numbers of microphones (tested with up to 128), without retraining.
+
+This repository contains the code for the paper *"Towards Microphone Array Geometry Agnostic Sound Source Characterization: A Message Passing Neural Network Approach"* by Siavash Zaid, Adam Kujawski and Ennes Sarradj (Technische Universität Berlin), published in the *Proceedings of Forum Acusticum 2026* and presented at Forum Acusticum 2026 (Graz, Austria). It includes data generation, the proposed MPNN–Transformer model for sound source localization and characterization, the fixed-geometry baseline, training, hyperparameter tuning and evaluation scripts.
 
 ## Abstract
 
