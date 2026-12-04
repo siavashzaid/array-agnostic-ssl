@@ -1,0 +1,31 @@
+# Environment used to produce the paper results (Linux, CUDA 12.8 wheels of PyTorch).
+# Usage: conda env create -f environment.yml && conda activate array-agnostic-ssl && pip install -e .
+name: array-agnostic-ssl
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - jupyter
+  - ipykernel
+  - pip:
+      # --- Core --- #
+      - torch==2.10.0
+      - torch-geometric==2.7.0
+      - numpy==2.3.5
+      - scipy==1.17.0
+      - pandas==3.0.0
+      - h5py==3.15.1
+      - pyyaml
+      # --- Acoustic simulation --- #
+      - acoular==26.1
+      - traits==7.1.0
+      - acoupipe @ git+https://github.com/adku1173/acoupipe.git@5ab8c3ef2d99d6e3f2a3ccb279f95401dc48b9fb
+      # --- Figures --- #
+      - matplotlib==3.10.8
+      - seaborn==0.13.2
+      # --- Hyperparameter search (optional) --- #
+      - ray[tune]==2.53.0
+      - hyperopt==0.2.7
+      # --- Tests (not part of the original environment) --- #
+      - pytest
