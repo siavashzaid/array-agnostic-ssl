@@ -20,6 +20,8 @@ dependencies = [
     "scipy",
     "traits",
     "pyyaml",
+    "matplotlib",
+    "seaborn",
 ]
 
 [project.optional-dependencies]
