@@ -1,4 +1,7 @@
+import argparse
 import os
+from pathlib import Path
+
 import torch
 import pandas as pd
 import numpy as np
@@ -7,14 +10,6 @@ from torch_geometric.loader import DataLoader as PyGDataLoader
 from ssc.utils import parse_args_and_config
 from ssc.training import build_model, evaluate_fn
 from ssc.data.precomputed_dataset import precomputedDataset
-
-MODEL_PATH  = '/mnt/data/zaid/projects/training_results/main/multigeometry_64/best_model.pt'
-TEST_PATH   = '/mnt/data/zaid/projects/simulated_data/unseen/newSpiral64.h5'
-OUTPUT_DIR  = '/mnt/data/zaid/projects/predictions/main/multigeometry_64'
-
-FILE_NAME = "predictions_newSpiral.csv"
-
-DEVICE = "cuda:2"
 
 def collect_predictions(model, loader, device):
     """
@@ -57,21 +52,28 @@ def collect_predictions(model, loader, device):
     return pd.DataFrame(rows)
 
 if __name__ == "__main__":
-    _, config = parse_args_and_config()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test", required=True, help="Path to test .h5 file")
+    parser.add_argument("--checkpoint", default=None, help="Model weights (default: <output_dir>/best_model.pt)")
+    args, config = parse_args_and_config(parser)
+
+    checkpoint_path = args.checkpoint or os.path.join(config["output_dir"], "best_model.pt")
+    predictions_dir = os.path.join(config["output_dir"], "predictions")
+    csv_path        = os.path.join(predictions_dir, f"predictions_{Path(args.test).stem}.csv")
 
     # --- Create output directory ---
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    os.makedirs(predictions_dir, exist_ok=True)
     
     # --- Set device ---
-    device = DEVICE
+    device = config["device"]
 
     # --- Load model ---
     model = build_model(config)
-    model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+    model.load_state_dict(torch.load(checkpoint_path, map_location=device))
     model.to(device)
 
     # --- Load test set ---
-    test_ds     = precomputedDataset(TEST_PATH)
+    test_ds     = precomputedDataset(args.test)
     test_loader = PyGDataLoader(
         test_ds,
         batch_size=config["val_batch_size"],
@@ -83,7 +85,6 @@ if __name__ == "__main__":
     # --- Per-sample predictions ---
     df = collect_predictions(model, test_loader, device)
 
-    csv_path = os.path.join(OUTPUT_DIR, FILE_NAME)
     df.to_csv(csv_path, index=False)
 
     print(f"\nPer-sample results saved to: {csv_path}")

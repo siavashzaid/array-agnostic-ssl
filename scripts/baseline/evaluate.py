@@ -1,4 +1,7 @@
+import argparse
 import os
+from pathlib import Path
+
 import torch
 import pandas as pd
 import numpy as np
@@ -7,13 +10,6 @@ from torch.utils.data import DataLoader
 from ssc.models.baseline import EigmodeTransformer
 from ssc.data.baseline_dataset import baselineDataset
 from ssc.utils import parse_args_and_config
-
-MODEL_PATH = '/mnt/data/zaid/projects/training_results/baseline/multigeometry_64/best_model.pt'
-TEST_PATH  = '/mnt/data/zaid/projects/simulated_data/unseen/newSpiral64.h5'
-OUTPUT_DIR = '/mnt/data/zaid/projects/predictions/baseline/multigeometry_64'
-
-FILE_NAME = "predictions_newSpiral.csv"
-
 
 def collect_predictions(model, loader, device):
     """
@@ -57,10 +53,17 @@ def collect_predictions(model, loader, device):
 
 
 if __name__ == "__main__":
-    _, config = parse_args_and_config()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test", required=True, help="Path to test .h5 file")
+    parser.add_argument("--checkpoint", default=None, help="Model weights (default: <output_dir>/best_model.pt)")
+    args, config = parse_args_and_config(parser)
+
+    checkpoint_path = args.checkpoint or os.path.join(config["output_dir"], "best_model.pt")
+    predictions_dir = os.path.join(config["output_dir"], "predictions")
+    csv_path        = os.path.join(predictions_dir, f"predictions_{Path(args.test).stem}.csv")
 
     # --- Create output directory ---
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    os.makedirs(predictions_dir, exist_ok=True)
 
     # --- Set device ---
     device = config["device"]
@@ -72,11 +75,11 @@ if __name__ == "__main__":
         num_heads=config["num_heads"],
         dropout_rate=config["dropout"],
     )
-    model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+    model.load_state_dict(torch.load(checkpoint_path, map_location=device))
     model.to(device)
 
     # --- Load test set ---
-    test_ds     = baselineDataset(TEST_PATH)
+    test_ds     = baselineDataset(args.test)
     test_loader = DataLoader(
         test_ds,
         batch_size=config["batch_size"],
@@ -88,7 +91,6 @@ if __name__ == "__main__":
     # --- Per-sample predictions ---
     df = collect_predictions(model, test_loader, device)
 
-    csv_path = os.path.join(OUTPUT_DIR, FILE_NAME)
     df.to_csv(csv_path, index=False)
 
     print(f"Per-sample results saved to: {csv_path}")

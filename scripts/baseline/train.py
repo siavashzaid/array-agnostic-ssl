@@ -1,4 +1,5 @@
 import os
+import shutil
 import torch
 import torch.nn.functional as F
 import torch.optim as optim
@@ -9,14 +10,16 @@ from ssc.models.baseline import EigmodeTransformer
 from ssc.data.baseline_dataset import baselineDataset
 from ssc.utils import parse_args_and_config
 
-OUTPUT_DIR      = '/mnt/data/zaid/projects/results/baseline_single_geometry'
-CHECKPOINT_PATH = os.path.join(OUTPUT_DIR, 'best_model.pt')
-
 
 if __name__ == "__main__":
-    _, config = parse_args_and_config()
+    args, config = parse_args_and_config()
+    output_dir      = config["output_dir"]
+    checkpoint_path = os.path.join(output_dir, "best_model.pt")
+    os.makedirs(output_dir, exist_ok=True)
 
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    # --- Keep a copy of the config next to the results --- #
+    shutil.copy(args.config, os.path.join(output_dir, "config.yaml"))
+
     torch.manual_seed(config["seed"])
     device = config["device"]
 
@@ -57,7 +60,7 @@ if __name__ == "__main__":
 
         if val_loss < best_val_loss:
             best_val_loss, patience_counter = val_loss, 0
-            torch.save(model.state_dict(), CHECKPOINT_PATH)
+            torch.save(model.state_dict(), checkpoint_path)
         else:
             patience_counter += 1
         
@@ -68,5 +71,5 @@ if __name__ == "__main__":
             print(f"Early stopping at epoch {epoch} with best val loss {best_val_loss:.6f}")
             break
 
-    pd.DataFrame(history).to_csv(os.path.join(OUTPUT_DIR, "training_history.csv"), index=False)
+    pd.DataFrame(history).to_csv(os.path.join(output_dir, "training_history.csv"), index=False)
     print(f"Done. Best val loss: {best_val_loss:.6f}")

@@ -35,6 +35,9 @@ early_stop_min_delta: 1.0e-5
 train_batch_size:     256
 val_batch_size:       256
 
+# --- Output (checkpoint, history, predictions) --- #
+output_dir: results/exp2_variable32-64
+
 # --- System --- #
 seed:   0
 device: cuda:0

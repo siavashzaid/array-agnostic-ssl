@@ -2,18 +2,20 @@ from ssc.training import run_training
 from ssc.utils import parse_args_and_config
 
 import os
-
-OUTPUT_DIR = '/mnt/data/zaid/projects/results/main_multigeometry_baseline'
-CHECKPOINT_PATH = os.path.join(OUTPUT_DIR, 'best_model.pt')
+import shutil
 
 if __name__ == "__main__":
-    _, config = parse_args_and_config()
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    args, config = parse_args_and_config()
+    output_dir = config["output_dir"]
+    os.makedirs(output_dir, exist_ok=True)
 
-    history_df, final_metrics = run_training(config, checkpoint_path=CHECKPOINT_PATH)
+    # --- Keep a copy of the config next to the results --- #
+    shutil.copy(args.config, os.path.join(output_dir, "config.yaml"))
+
+    history_df, final_metrics = run_training(config, checkpoint_path=os.path.join(output_dir, "best_model.pt"))
 
     # --- Save results --- #
-    history_df.to_csv(os.path.join(OUTPUT_DIR, "training_history.csv"), index=False)
+    history_df.to_csv(os.path.join(output_dir, "training_history.csv"), index=False)
 
     # --- Print final metrics --- #
     print("Final Metrics:")

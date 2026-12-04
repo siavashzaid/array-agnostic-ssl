@@ -19,6 +19,9 @@ weight_decay: 1.0e-5
 batch_size: 256
 epochs:     200
 
+# --- Output (checkpoint, history, predictions) --- #
+output_dir: results/baseline_fixed64
+
 # --- System --- #
 seed:   0
 device: cuda:0
