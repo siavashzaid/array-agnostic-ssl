@@ -19,6 +19,7 @@ dependencies = [
     "pandas",
     "scipy",
     "traits",
+    "pyyaml",
 ]
 
 [project.optional-dependencies]

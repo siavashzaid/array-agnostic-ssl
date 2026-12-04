@@ -1,0 +1,40 @@
+# Experiment 1: fixed number of microphones (M = 64), Vogel spiral with H ~ U(-1, 4)
+# Note: write floats with a dot (5.0e-4); PyYAML reads 5e-4 as a string.
+
+# --- Data --- #
+num_output_sources: 1
+node_in_dim:        6
+edge_in_dim:        6
+train_path:         data/exp1_fixed64/train.h5
+val_path:           data/exp1_fixed64/val.h5
+
+# --- Architecture --- #
+mpnn_hidden_dim:     64
+mpnn_num_layers:     4
+token_dim:           64
+attn_num_heads:      8
+attn_num_layers:     6
+head_mlp_hidden_dim: 256
+pooling_strategy:    mean_pooling
+
+# --- Regularization --- #
+weight_decay:  1.0e-4
+dropout:       0.1
+mp_layer_norm: false
+
+# --- Optimizer --- #
+lr:                     5.0e-4
+scheduler:              false
+scheduler_min_lr:       5.0e-6
+gradient_clip_max_norm: 1.0
+
+# --- Training --- #
+epochs:               200
+early_stop_patience:  50
+early_stop_min_delta: 1.0e-5
+train_batch_size:     256
+val_batch_size:       256
+
+# --- System --- #
+seed:   0
+device: cuda:0

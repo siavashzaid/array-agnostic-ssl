@@ -7,26 +7,15 @@ from torch.utils.data import DataLoader
 
 from ssc.models.baseline import EigmodeTransformer
 from ssc.data.baseline_dataset import baselineDataset
+from ssc.utils import parse_args_and_config
 
 OUTPUT_DIR      = '/mnt/data/zaid/projects/results/baseline_single_geometry'
 CHECKPOINT_PATH = os.path.join(OUTPUT_DIR, 'best_model.pt')
 
-config = {
-    "train_path":           "/mnt/data/zaid/projects/simulated_data/single_geometry/train.h5",
-    "val_path":             "/mnt/data/zaid/projects/simulated_data/single_geometry/val.h5",
-    "nchannels":            64, #TODO CHANGE THIS
-    "num_layers":           12,
-    "num_heads":            8,
-    "dropout":              0.1,
-    "lr":                   2.5e-4,
-    "weight_decay":         1e-5,
-    "batch_size":           256,
-    "epochs":               200,
-    "seed":                 0,
-    "device":               "cuda:1",
-}
 
 if __name__ == "__main__":
+    _, config = parse_args_and_config()
+
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     torch.manual_seed(config["seed"])
     device = config["device"]

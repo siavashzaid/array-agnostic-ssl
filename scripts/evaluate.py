@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 from torch_geometric.loader import DataLoader as PyGDataLoader
 
-from configs.final_config import final_config
+from ssc.utils import parse_args_and_config
 from ssc.training import build_model, evaluate_fn
 from ssc.data.precomputed_dataset import precomputedDataset
 
@@ -57,6 +57,8 @@ def collect_predictions(model, loader, device):
     return pd.DataFrame(rows)
 
 if __name__ == "__main__":
+    _, config = parse_args_and_config()
+
     # --- Create output directory ---
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
@@ -64,7 +66,7 @@ if __name__ == "__main__":
     device = DEVICE
 
     # --- Load model ---
-    model = build_model(final_config)
+    model = build_model(config)
     model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
     model.to(device)
 
@@ -72,7 +74,7 @@ if __name__ == "__main__":
     test_ds     = precomputedDataset(TEST_PATH)
     test_loader = PyGDataLoader(
         test_ds,
-        batch_size=final_config["val_batch_size"],
+        batch_size=config["val_batch_size"],
         shuffle=False,
         num_workers=4,
         pin_memory=torch.cuda.is_available(),

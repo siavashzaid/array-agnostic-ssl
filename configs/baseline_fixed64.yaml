@@ -1,0 +1,24 @@
+# Baseline (fixed-geometry EigmodeTransformer), trained on Experiment 1 data (M = 64)
+# Note: write floats with a dot (5.0e-4); PyYAML reads 5e-4 as a string.
+
+# --- Data --- #
+train_path: data/exp1_fixed64/train.h5
+val_path:   data/exp1_fixed64/val.h5
+nchannels:  64
+
+# --- Architecture --- #
+num_layers: 12
+num_heads:  8
+dropout:    0.1
+
+# --- Optimizer --- #
+lr:           2.5e-4
+weight_decay: 1.0e-5
+
+# --- Training --- #
+batch_size: 256
+epochs:     200
+
+# --- System --- #
+seed:   0
+device: cuda:0

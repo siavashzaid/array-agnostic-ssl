@@ -6,6 +6,7 @@ from torch.utils.data import DataLoader
 
 from ssc.models.baseline import EigmodeTransformer
 from ssc.data.baseline_dataset import baselineDataset
+from ssc.utils import parse_args_and_config
 
 MODEL_PATH = '/mnt/data/zaid/projects/training_results/baseline/multigeometry_64/best_model.pt'
 TEST_PATH  = '/mnt/data/zaid/projects/simulated_data/unseen/newSpiral64.h5'
@@ -13,16 +14,6 @@ OUTPUT_DIR = '/mnt/data/zaid/projects/predictions/baseline/multigeometry_64'
 
 FILE_NAME = "predictions_newSpiral.csv"
 
-DEVICE = "cuda:2"
-
-config = {
-    "nchannels":  64,
-    "num_layers": 12,
-    "num_heads":  8,
-    "dropout":    0.1,
-    "batch_size": 256,
-    "device":     DEVICE,
-}
 
 def collect_predictions(model, loader, device):
     """
@@ -66,6 +57,8 @@ def collect_predictions(model, loader, device):
 
 
 if __name__ == "__main__":
+    _, config = parse_args_and_config()
+
     # --- Create output directory ---
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
