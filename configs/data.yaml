@@ -1,0 +1,42 @@
+# Data generation for all experiments (paper, Sec. "Data")
+# Usage: python scripts/generate_data.py --config configs/data.yaml [--only exp1_fixed64/train ...]
+#
+# Each dataset gets its own geometry seed, so no two datasets share array geometries.
+# Note: the original paper datasets were generated with seeds that are no longer available;
+# these seeds reproduce the same distributions, not the identical samples.
+
+# --- Shared simulation settings --- #
+output_root:  data
+frequency:    2500          # Hz
+mode:         analytic
+min_nsources: 1
+max_nsources: 4
+features:     [csm, cartesian_coordinates, eigmode, loc, source_strength_analytic]
+
+# --- Datasets: <output_root>/<name>.h5 --- #
+# geometry: spiral (VogelHansen, H ~ U(-1, 4)) | random (uniform disc) | grid (random rectangular grid)
+# split:    AcouPipe split name; determines the seeds of the source configurations
+datasets:
+  # --- Experiment 1: training / validation (M = 64) --- #
+  exp1_fixed64/train:       {geometry: spiral, min_mics: 64, max_mics: 64, split: training,   size: 500000, seed: 101}
+  exp1_fixed64/val:         {geometry: spiral, min_mics: 64, max_mics: 64, split: validation, size: 62500,  seed: 102}
+
+  # --- Experiment 2: training / validation (M ~ U(32, 64)) --- #
+  exp2_variable32-64/train: {geometry: spiral, min_mics: 32, max_mics: 64, split: training,   size: 500000, seed: 201}
+  exp2_variable32-64/val:   {geometry: spiral, min_mics: 32, max_mics: 64, split: validation, size: 62500,  seed: 202}
+
+  # --- Test sets, Experiment 1 (M = 64) --- #
+  test/spiral_64:           {geometry: spiral, min_mics: 64, max_mics: 64, split: test, size: 62500, seed: 301}
+  test/random_64:           {geometry: random, min_mics: 64, max_mics: 64, split: test, size: 62500, seed: 302}
+  test/grid_64:             {geometry: grid,   min_mics: 64, max_mics: 64, split: test, size: 62500, seed: 303}
+
+  # --- Test sets, Experiment 2 (below / in / above training range) --- #
+  test/spiral_16-31:        {geometry: spiral, min_mics: 16, max_mics: 31,  split: test, size: 62500, seed: 401}
+  test/spiral_32-64:        {geometry: spiral, min_mics: 32, max_mics: 64,  split: test, size: 62500, seed: 402}
+  test/spiral_65-128:       {geometry: spiral, min_mics: 65, max_mics: 128, split: test, size: 62500, seed: 403}
+  test/random_16-31:        {geometry: random, min_mics: 16, max_mics: 31,  split: test, size: 62500, seed: 404}
+  test/random_32-64:        {geometry: random, min_mics: 32, max_mics: 64,  split: test, size: 62500, seed: 405}
+  test/random_65-128:       {geometry: random, min_mics: 65, max_mics: 128, split: test, size: 62500, seed: 406}
+  test/grid_16-31:          {geometry: grid,   min_mics: 16, max_mics: 31,  split: test, size: 62500, seed: 407}
+  test/grid_32-64:          {geometry: grid,   min_mics: 32, max_mics: 64,  split: test, size: 62500, seed: 408}
+  test/grid_65-128:         {geometry: grid,   min_mics: 65, max_mics: 128, split: test, size: 62500, seed: 409}
