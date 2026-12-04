@@ -1,13 +1,30 @@
+# --- Python --- #
 __pycache__/
 *.pyc
 *.pyo
+*.egg-info/
+
+# --- Environments and secrets --- #
 .env
 .venv/
 .conda/
+
+# --- Jupyter --- #
 .ipynb_checkpoints/
+
+# --- OS / editor --- #
+.DS_Store
+
+# --- Data (large binaries, regenerated via scripts) --- #
+*.h5
 data/raw/
 data/interim/
-outputs/
-checkpoints/
-wandb/
 
+# --- Training artifacts (shared via GitHub Release / Zenodo, not git) --- #
+*.pt
+*.ckpt
+checkpoints/
+outputs/
+results/
+ray_results/
+wandb/
