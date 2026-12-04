@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Towards Microphone Array Geometry Agnostic Sound Source Characterization: A Message Passing Neural Network Approach"
+type: software
+license: BSD-3-Clause
+authors:
+  - family-names: Zaid
+    given-names: Siavash
+    affiliation: Technische Universität Berlin
+  - family-names: Kujawski
+    given-names: Adam
+    affiliation: Technische Universität Berlin
+  - family-names: Sarradj
+    given-names: Ennes
+    affiliation: Technische Universität Berlin
+repository-code: "https://github.com/siavashzaid/array-agnostic-ssl"
+preferred-citation:
+  type: conference-paper
+  title: "Towards Microphone Array Geometry Agnostic Sound Source Characterization: A Message Passing Neural Network Approach"
+  authors:
+    - family-names: Zaid
+      given-names: Siavash
+    - family-names: Kujawski
+      given-names: Adam
+    - family-names: Sarradj
+      given-names: Ennes
+  collection-title: "Proceedings of Forum Acusticum 2026"
+  conference:
+    name: "Forum Acusticum 2026"
+    city: Graz
+    country: AT
+  year: 2026
