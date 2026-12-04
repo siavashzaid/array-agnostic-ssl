@@ -5,8 +5,8 @@ import torch.optim as optim
 import pandas as pd
 from torch.utils.data import DataLoader
 
-from model import EigmodeTransformer
-from dataset import baselineDataset
+from ssc.models.baseline import EigmodeTransformer
+from ssc.data.baseline_dataset import baselineDataset
 
 OUTPUT_DIR      = '/mnt/data/zaid/projects/results/baseline_single_geometry'
 CHECKPOINT_PATH = os.path.join(OUTPUT_DIR, 'best_model.pt')

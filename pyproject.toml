@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssc"
+version = "0.1.0"
+description = "Microphone array geometry agnostic sound source characterization with message passing neural networks"
+readme = "README.md"
+requires-python = ">=3.12"
+# Direct dependencies only; exact versions are pinned in environment.yml.
+dependencies = [
+    "torch",
+    "torch-geometric",
+    "acoular",
+    "acoupipe",
+    "h5py",
+    "numpy",
+    "pandas",
+    "scipy",
+    "traits",
+]
+
+[project.optional-dependencies]
+hpo = ["ray[tune]", "hyperopt"]
+dev = ["pytest", "jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

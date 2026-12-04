@@ -1,5 +1,5 @@
-from src.training import build_model, evaluate_fn, train_epoch
-from src.datasets.precomputed_dataset import precomputedDataset
+from ssc.training import build_model, evaluate_fn, train_epoch
+from ssc.data.precomputed_dataset import precomputedDataset
 
 import numpy as np
 import torch

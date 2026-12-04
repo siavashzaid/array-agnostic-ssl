@@ -5,8 +5,8 @@ import numpy as np
 from torch_geometric.loader import DataLoader as PyGDataLoader
 
 from configs.final_config import final_config
-from src.training import build_model, evaluate_fn
-from src.datasets.precomputed_dataset import precomputedDataset
+from ssc.training import build_model, evaluate_fn
+from ssc.data.precomputed_dataset import precomputedDataset
 
 MODEL_PATH  = '/mnt/data/zaid/projects/training_results/main/multigeometry_64/best_model.pt'
 TEST_PATH   = '/mnt/data/zaid/projects/simulated_data/unseen/newSpiral64.h5'

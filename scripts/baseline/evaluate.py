@@ -1,15 +1,11 @@
 import os
-import sys
 import torch
 import pandas as pd
 import numpy as np
 from torch.utils.data import DataLoader
 
-# Allow running from repo root or from baseline/
-sys.path.insert(0, os.path.dirname(__file__))
-
-from model import EigmodeTransformer
-from dataset import baselineDataset
+from ssc.models.baseline import EigmodeTransformer
+from ssc.data.baseline_dataset import baselineDataset
 
 MODEL_PATH = '/mnt/data/zaid/projects/training_results/baseline/multigeometry_64/best_model.pt'
 TEST_PATH  = '/mnt/data/zaid/projects/simulated_data/unseen/newSpiral64.h5'

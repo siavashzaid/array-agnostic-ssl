@@ -1,5 +1,5 @@
-from .model import MPNNTransformerModel
-from .datasets.precomputed_dataset import precomputedDataset
+from .models.mpnn_transformer import MPNNTransformerModel
+from .data.precomputed_dataset import precomputedDataset
 
 import numpy as np
 import pandas as pd

@@ -1,4 +1,4 @@
-from src.training import run_training
+from ssc.training import run_training
 from configs.final_config import final_config
 
 import os

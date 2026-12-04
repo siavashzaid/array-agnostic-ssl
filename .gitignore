@@ -17,8 +17,7 @@ __pycache__/
 
 # --- Data (large binaries, regenerated via scripts) --- #
 *.h5
-data/raw/
-data/interim/
+/data/
 
 # --- Training artifacts (shared via GitHub Release / Zenodo, not git) --- #
 *.pt

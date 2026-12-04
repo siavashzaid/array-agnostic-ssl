@@ -1,4 +1,4 @@
-from acoupipe_extensions import VariableArrayConfig, VogelHansen, random_positions, ring, random_grid
+from ssc.data.acoupipe_extensions import VariableArrayConfig, VogelHansen, random_positions, ring, random_grid
 
 from acoupipe.datasets.synthetic import DatasetSynthetic
 import numpy as np
